@@ -1,22 +1,31 @@
 let user = {
-    hobby:'',
-    premium:true,
-
+    hobby: '',
+    premium: true,
 }
-user.hobby = 'skydiving'
-user.premium = false
-user.mood = 'happy'
+
+const { hobby, premium } = user;
+user = {
+    ...user,
+    hobby: 'skydiving',
+    premium: false,
+    mood: 'happy',
+};
 for (let key in user){
     console.log(key,":",user[key])
 }
-function countProps(obj) {
-    return Object.keys(obj).length;
+function countProps({name,age,city}) {
+    return {name,age,city}.length;
 }
 
 const user2 = { name: "Ivan", age: 25, city: "Kyiv" };
 console.log(countProps(user2));
 function findBestEmployee(employees) {
-    let bestName = Object.keys(employees)[ Object.values(employees).indexOf(Math.max(...Object.values(employees)))]
+    const { Anna: e1, Ivan: e2, Petro: e3 } = employees;
+    const bestSalary = Math.max(e1, e2, e3);
+
+    const [n1, n2, n3] = Object.keys(employees);
+
+    const bestName = [n1, n2, n3][[e1, e2, e3].indexOf(bestSalary)];
 
     return bestName;
 }
@@ -30,8 +39,8 @@ const team = {
 console.log(findBestEmployee(team)); // Ivan
 function countTotalSalary(employees) {
     let total = 0;
-
-    for (const salary of Object.values(employees)) {
+    const { Anna: e1, Ivan: e2, Petro: e3 } = employees;
+    for (const salary of [e1,e2,e3]) {
         total += salary;
     }
 
@@ -46,12 +55,11 @@ const salaries = {
 console.log(countTotalSalary(salaries));
 function getAllPropValues(arr, prop) {
     const result = [];
-    for (const obj of arr) {
-        result.push(obj[prop])
+    for (const { [prop]: value } of arr) { 
+        result.push(value);
     }
     return result;
 }
-
 
 
 const products = [
@@ -62,8 +70,9 @@ const products = [
 
 console.log(getAllPropValues(products, "name"));
 function calculateTotalPrice(allProducts, productName) {
-    let arr = allProducts.filter(el => el.name === productName)
-    if (arr){return arr[0].price * arr[0].quantity}
+    return allProducts
+        .filter(({ name }) => name === productName) // деструктуризація в filter
+        .reduce((total, { price, quantity }) => total + price * quantity, 0); // деструктуризація в reduce
 }
 
 
